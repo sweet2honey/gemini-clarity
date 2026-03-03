@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Gemini Clarity",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Monitor Gemini context usage with visual clarity indicators",
   "permissions": ["activeTab", "storage"],
   "host_permissions": ["https://gemini.google.com/*", "https://generativelanguage.googleapis.com/*"],

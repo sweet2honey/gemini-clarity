@@ -266,8 +266,8 @@
         if (container.parentElement) container = container.parentElement;
       }
       const rect = container.getBoundingClientRect();
-      const hostWidth = hostEl.offsetWidth || 180;
-      hostEl.style.left = (rect.right - hostWidth - 16) + "px";
+      hostEl.style.left = "auto";
+      hostEl.style.right = (window.innerWidth - rect.right + 16) + "px";
       hostEl.style.bottom = (window.innerHeight - rect.top + 8) + "px";
       hostEl.style.top = "auto";
       hostEl.style.transform = "none";
@@ -286,29 +286,32 @@
       <style>
         :host { all: initial; }
         .pill {
-          display: flex; align-items: center; gap: 8px;
-          padding: 5px 14px;
+          display: flex; align-items: center;
+          padding: 5px 10px;
           background: rgba(30, 30, 50, 0.9);
           backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
           border-radius: 20px;
           border: 1px solid rgba(255,255,255,0.18);
           box-shadow: 0 2px 12px rgba(0,0,0,0.35);
-          opacity: 0.8; transition: all 0.3s ease;
+          opacity: 0.8; transition: opacity 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
           cursor: default;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           white-space: nowrap;
         }
-        .pill:hover { opacity: 1; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+        .pill:hover { opacity: 1; box-shadow: 0 4px 20px rgba(0,0,0,0.5); padding: 5px 14px; }
         .emoji { font-size: 20px; line-height: 1; transition: all 0.5s ease; }
         .track {
-          position: relative; width: 120px; height: 6px; border-radius: 3px; overflow: hidden;
+          position: relative; width: 120px; max-width: 0; height: 6px; border-radius: 3px; overflow: hidden;
           background: linear-gradient(to right,
             rgba(76,175,80,0.2) 0%, rgba(76,175,80,0.2) 25%,
             rgba(255,152,0,0.2) 25%, rgba(255,152,0,0.2) 50%,
             rgba(244,67,54,0.2) 50%, rgba(244,67,54,0.2) 75%,
             rgba(156,39,176,0.2) 75%, rgba(156,39,176,0.2) 100%
           );
+          margin-left: 0; opacity: 0;
+          transition: max-width 0.35s ease, opacity 0.35s ease, margin-left 0.35s ease;
         }
+        .pill:hover .track { max-width: 120px; opacity: 1; margin-left: 8px; }
         .fill {
           height: 100%; border-radius: 3px; width: 0%;
           background: linear-gradient(to right,
@@ -320,7 +323,13 @@
           background-size: 120px 100%;
           transition: width 0.8s ease;
         }
-        .percent { font-size: 12px; font-weight: 700; color: #fff; min-width: 28px; text-align: right; transition: color 0.5s ease; }
+        .percent {
+          font-size: 12px; font-weight: 700; color: #fff;
+          max-width: 0; min-width: 0; overflow: hidden; opacity: 0; text-align: right;
+          margin-left: 0;
+          transition: max-width 0.35s ease, opacity 0.35s ease, margin-left 0.35s ease, color 0.5s ease;
+        }
+        .pill:hover .percent { max-width: 40px; min-width: 28px; opacity: 1; margin-left: 8px; }
       </style>
       <div class="pill">
         <span class="emoji">\u{1F60A}</span>
